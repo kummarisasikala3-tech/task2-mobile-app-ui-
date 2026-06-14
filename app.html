@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Appointment Booking App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin:0; padding:0;
+      background:#f4f4f4;
+    }
+    .screen {
+      width:375px; /* mobile width */
+      margin:40px auto;
+      background:#fff;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      padding:20px;
+      display:none; /* hidden by default */
+    }
+    .screen.active { display:block; }
+    h2 { text-align:center; margin-bottom:20px; }
+    input, select, button {
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:1px solid #ccc;
+      border-radius:8px;
+    }
+    button {
+      background:#0077cc;
+      color:#fff;
+      border:none;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    .card {
+      background:#f9f9f9;
+      padding:15px;
+      margin:10px 0;
+      border-radius:8px;
+      text-align:center;
+      cursor:pointer;
+    }
+    .card:hover { background:#e6f2ff; }
+  </style>
+</head>
+<body>
+
+<!-- Screen 1: Onboarding/Login -->
+<div class="screen active" id="loginScreen">
+  <h2>Welcome</h2>
+  <input type="text" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <button onclick="goToScreen('serviceScreen')">Login</button>
+</div>
+
+<!-- Screen 2: Service Selection -->
+<div class="screen" id="serviceScreen">
+  <h2>Select a Service</h2>
+  <div class="card" onclick="goToScreen('bookingScreen')">💇 Hair Styling</div>
+  <div class="card" onclick="goToScreen('bookingScreen')">💅 Nail Care</div>
+  <div class="card" onclick="goToScreen('bookingScreen')">💆 Spa Treatment</div>
+</div>
+
+<!-- Screen 3: Date & Time Booking -->
+<div class="screen" id="bookingScreen">
+  <h2>Book Appointment</h2>
+  <input type="date" id="dateInput">
+  <select id="timeInput">
+    <option>10:00 AM</option>
+    <option>11:00 AM</option>
+    <option>12:00 PM</option>
+    <option>2:00 PM</option>
+  </select>
+  <button onclick="confirmBooking()">Confirm Slot</button>
+</div>
+
+<!-- Screen 4: Confirmation -->
+<div class="screen" id="confirmationScreen">
+  <h2>✅ Appointment Confirmed</h2>
+  <p id="confirmationText"></p>
+  <button onclick="goToScreen('loginScreen')">Done</button>
+</div>
+
+<script>
+  function goToScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  function confirmBooking() {
+    const date = document.getElementById('dateInput').value;
+    const time = document.getElementById('timeInput').value;
+    const text = date 
+      ? `Your booking is scheduled for ${date} at ${time}.`
+      : `Your booking is scheduled at ${time}.`;
+    document.getElementById('confirmationText').innerText = text;
+    goToScreen('confirmationScreen');
+  }
+</script>
+
+</body>
+</html>
